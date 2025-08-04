@@ -112,7 +112,15 @@ func GetPageBookByPrice(pageNo, minPrice, maxPrice string) (*model.Page, error) 
 	var totalRecord int64
 	_ = utils.Db.QueryRow(Query, miniPrice, maxiPrice).Scan(&totalRecord)
 	if totalRecord <= 0 {
-
+		return &model.Page{
+			Books:       []*model.Book{},
+			PageNo:      1,
+			PageSize:    4,
+			TotalPageNo: 0,
+			TotalRecord: 0,
+			MinPrice:    minPrice,
+			MaxPrice:    maxPrice,
+		}, nil
 	}
 	var pageSize int64 = 4
 	var totalPage int64
