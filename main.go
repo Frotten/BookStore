@@ -1,0 +1,24 @@
+package main
+
+import (
+	"BookCity2/controller"
+	"net/http"
+)
+
+func main() {
+	//http.HandleFunc("/AddBooks", controller.AddBooks)
+	//http.HandleFunc("/GetBooks", controller.GetBooks)
+	http.HandleFunc("/Home", controller.GetPageBookByPrice)
+	http.HandleFunc("/login", controller.Login)
+	http.HandleFunc("/logout", controller.Logout)
+	http.HandleFunc("/register", controller.Register)
+	http.HandleFunc("/GetPageBooks", controller.GetPageBooks)
+	http.HandleFunc("/GetPageBookByPrice", controller.GetPageBookByPrice)
+	http.HandleFunc("/DeleteBook", controller.DeleteBook)
+	http.HandleFunc("/UpdateBookPage", controller.UpdateBookPage)
+	http.HandleFunc("/UpdateBooks", controller.UpdateBook)
+	http.HandleFunc("/CheckUsername", controller.CheckUsername)
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("views/static"))))
+	http.Handle("/pages/", http.StripPrefix("/pages/", http.FileServer(http.Dir("views/pages"))))
+	_ = http.ListenAndServe(":9090", nil)
+}
