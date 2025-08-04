@@ -9,8 +9,13 @@ import (
 )
 
 func Login(w http.ResponseWriter, r *http.Request) {
-	username := r.FormValue("username")
-	password := r.FormValue("password")
+	flag, _ := dao.IsLogin(r)
+	if flag {
+		GetPageBooks(w, r)
+		return
+	}
+	username := r.PostFormValue("username")
+	password := r.PostFormValue("password")
 	user, _ := dao.CheckUsernameAndPassword(username, password)
 	if user.Id > 0 {
 		uuid := utils.CreateUUID()
@@ -27,7 +32,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
 		}
 		http.SetCookie(w, &cookie)
 		t := template.Must(template.ParseFiles("views/pages/user/login_success.html"))
-		_ = t.Execute(w, "登陆成功")
+		_ = t.Execute(w, username)
 	} else {
 		t := template.Must(template.ParseFiles("views/pages/user/login.html"))
 		_ = t.Execute(w, "登陆失败")
@@ -35,9 +40,9 @@ func Login(w http.ResponseWriter, r *http.Request) {
 }
 
 func Register(w http.ResponseWriter, r *http.Request) {
-	username := r.FormValue("username")
-	password := r.FormValue("password")
-	email := r.FormValue("email")
+	username := r.PostFormValue("username")
+	password := r.PostFormValue("password")
+	email := r.PostFormValue("email")
 	Check, _ := dao.CheckUsername(username)
 	if Check {
 		err := dao.SaveUser(username, password, email)

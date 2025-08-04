@@ -50,25 +50,58 @@ import (
 //	fmt.Println("err:", err)
 //}
 
-func TestSession(t *testing.T) {
-	t.Run("AddSession", testAddSession)
-	t.Run("DeleteSession", testDeleteSession)
+//	func TestSession(t *testing.T) {
+//		t.Run("AddSession", testAddSession)
+//		t.Run("DeleteSession", testDeleteSession)
+//	}
+//
+//	func testAddSession(t *testing.T) {
+//		sess := &model.Session{
+//			SessionID: "123456789",
+//			Username:  "TestSession",
+//			UserID:    8,
+//		}
+//		_ = AddSession(sess)
+//	}
+//
+//	func testDeleteSession(t *testing.T) {
+//		err := DeleteSession("123456789")
+//		if err != nil {
+//			t.Errorf("Failed to delete session: %v", err)
+//		} else {
+//			t.Logf("Session deleted successfully")
+//		}
+//	}
+func TestCart(t *testing.T) {
+	t.Run("AddCart", testAddCart)
 }
 
-func testAddSession(t *testing.T) {
-	sess := &model.Session{
-		SessionID: "123456789",
-		Username:  "TestSession",
-		UserID:    8,
+func testAddCart(t *testing.T) {
+	book := &model.Book{
+		ID:    2,
+		Price: 23.00,
 	}
-	_ = AddSession(sess)
-}
-
-func testDeleteSession(t *testing.T) {
-	err := DeleteSession("123456789")
-	if err != nil {
-		t.Errorf("Failed to delete session: %v", err)
-	} else {
-		t.Logf("Session deleted successfully")
+	book2 := &model.Book{
+		ID:    3,
+		Price: 44.50,
 	}
+	var cartItems []*model.CartItem
+	cartItem := &model.CartItem{
+		Book:   book,
+		Count:  10,
+		CartID: "123456789",
+	}
+	cartItems = append(cartItems, cartItem)
+	cartItem2 := &model.CartItem{
+		Book:   book2,
+		Count:  10,
+		CartID: "123456789",
+	}
+	cartItems = append(cartItems, cartItem2)
+	cart := &model.Cart{
+		CartID:    "123456789",
+		CartItems: cartItems,
+		UserID:    3,
+	}
+	_ = AddCart(cart)
 }

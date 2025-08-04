@@ -122,14 +122,10 @@ func GetPageBookByPrice(w http.ResponseWriter, r *http.Request) {
 		page.MinPrice = minPrice
 		page.MaxPrice = maxPrice
 	}
-	cookie, _ := r.Cookie("user")
-	if cookie != nil {
-		cookieValue := cookie.Value
-		session, _ := dao.GetSession(cookieValue)
-		if session.UserID > 0 {
-			page.Login = true
-			page.Username = session.Username
-		}
+	flag, session := dao.IsLogin(r)
+	if flag {
+		page.Login = true
+		page.Username = session.Username
 	}
 	t := template.Must(template.ParseFiles("views/index.html"))
 	_ = t.Execute(w, page)

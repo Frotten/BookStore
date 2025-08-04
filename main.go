@@ -18,6 +18,7 @@ func main() {
 	http.HandleFunc("/UpdateBookPage", controller.UpdateBookPage)
 	http.HandleFunc("/UpdateBooks", controller.UpdateBook)
 	http.HandleFunc("/CheckUsername", controller.CheckUsername)
+	http.HandleFunc("/AddBookToCart", controller.AddBookToCart)
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("views/static"))))
 	http.Handle("/pages/", http.StripPrefix("/pages/", http.FileServer(http.Dir("views/pages"))))
 	_ = http.ListenAndServe(":9090", nil)

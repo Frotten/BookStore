@@ -3,6 +3,7 @@ package dao
 import (
 	"BookCity2/model"
 	"BookCity2/utils"
+	"net/http"
 )
 
 func AddSession(sess *model.Session) error {
@@ -26,4 +27,16 @@ func GetSession(SessID string) (*model.Session, error) {
 	sess := &model.Session{}
 	_ = Pre.QueryRow(SessID).Scan(&sess.SessionID, &sess.Username, &sess.UserID)
 	return sess, nil
+}
+
+func IsLogin(r *http.Request) (bool, *model.Session) {
+	cookie, _ := r.Cookie("user")
+	if cookie != nil {
+		cookieValue := cookie.Value
+		session, _ := GetSession(cookieValue)
+		if session.UserID > 0 {
+			return true, session
+		}
+	}
+	return false, nil
 }
