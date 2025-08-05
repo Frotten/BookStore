@@ -54,3 +54,15 @@ func UpdateCartItem(bookCount int, bookID, cartID string) error {
 	_, err := utils.Db.Exec(Query, bookCount, cartItem.GetAmount(), cartItem.CartItemID)
 	return err
 }
+
+func DeleteCartItemByCartID(cartID string) error {
+	Query := "DELETE FROM cart_items WHERE cart_id = ?"
+	_, err := utils.Db.Exec(Query, cartID)
+	return err
+}
+
+func DeleteCartItemByCartIDAndCartItemID(cartID string, CartItemID int) error {
+	Query := "DELETE FROM cart_items WHERE cart_id = ? AND id = ?"
+	_, err := utils.Db.Exec(Query, cartID, CartItemID)
+	return err
+}

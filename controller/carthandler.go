@@ -38,6 +38,7 @@ func AddBookToCart(w http.ResponseWriter, r *http.Request) {
 				}
 				cart.CartItems = append(cart.CartItems, cartItem)
 				_ = dao.AddCartItem(cartItem)
+				cart.TotalCount = cart.GetTotalCount()
 			}
 			_ = dao.UpdateCart(cart)
 		} else {
@@ -83,4 +84,38 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 	} else {
 		http.Redirect(w, r, "/pages/user/login.html", http.StatusFound)
 	}
+}
+
+func DeleteCart(w http.ResponseWriter, r *http.Request) {
+	cartID := r.FormValue("CartID")
+	_ = dao.DeleteCartByCartID(cartID)
+	GetCart(w, r)
+}
+
+func DeleteCartItem(w http.ResponseWriter, r *http.Request) {
+	cartID := r.FormValue("CartID")
+	cartItemIDStr := r.FormValue("CartItemID")
+	cartItemID, _ := strconv.Atoi(cartItemIDStr)
+	_ = dao.DeleteCartItemByCartIDAndCartItemID(cartID, cartItemID)
+	Cart, _ := dao.GetCartByCartID(cartID)
+	_ = dao.UpdateCart(Cart)
+	GetCart(w, r)
+}
+
+func UpdateCartItem(w http.ResponseWriter, r *http.Request) {
+	CartID := r.FormValue("CartID")
+	CartItemIDStr := r.FormValue("CartItemID")
+	CartItemID, _ := strconv.Atoi(CartItemIDStr)
+	BookCountStr := r.FormValue("Count")
+	BookCount, _ := strconv.Atoi(BookCountStr)
+	BookIDStr := r.FormValue("BookID")
+	if BookCount <= 0 {
+		_ = dao.DeleteCartItemByCartIDAndCartItemID(CartID, CartItemID)
+	} else {
+		_ = dao.UpdateCartItem(BookCount, BookIDStr, CartID)
+	}
+	cart, _ := dao.GetCartByCartID(CartID)
+	_ = dao.UpdateCart(cart)
+	GetCart(w, r)
+	return
 }

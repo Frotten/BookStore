@@ -30,8 +30,27 @@ func GetCartByUserID(userID int) (*model.Cart, error) {
 	return cart, nil
 }
 
+func GetCartByCartID(CartID string) (*model.Cart, error) {
+	Query := "SELECT id, total_count, total_amount, user_id FROM cart WHERE id = ?"
+	cart := &model.Cart{}
+	err := utils.Db.QueryRow(Query, CartID).Scan(&cart.CartID, &cart.TotalCount, &cart.TotalAmount, &cart.UserID)
+	if err != nil {
+		return nil, err
+	}
+	cartItems, _ := GetCartItemByCartID(cart.CartID)
+	cart.CartItems = cartItems
+	return cart, nil
+}
+
 func UpdateCart(cart *model.Cart) error {
 	Query := "UPDATE cart SET total_count = ? , total_amount = ? WHERE id = ?"
 	_, err := utils.Db.Exec(Query, cart.GetTotalCount(), cart.GetTotalAmount(), cart.CartID)
+	return err
+}
+
+func DeleteCartByCartID(cartID string) error {
+	_ = DeleteCartItemByCartID(cartID)
+	Query := "DELETE FROM cart WHERE id = ?"
+	_, err := utils.Db.Exec(Query, cartID)
 	return err
 }

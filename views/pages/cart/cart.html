@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <title>购物车</title>
 <link type="text/css" rel="stylesheet" href="/static/css/style.css" >
+	<script src="/static/script/jquery-1.7.2.js"></script>
+	<script>
+		$(function(){
+			$("#EmptyCart").click(function() {
+				return confirm("是否确认清空购物车?");
+			});
+			$(".UpdateItem").change(function(){
+				let cartItemID = $(this).attr("id");
+				let bookCount = $(this).val();
+				let cartID = $(this).data("cartid");
+				let BookID = $(this).data("bookid");
+				let Aim = "/UpdateCartItem?CartItemID=" + cartItemID + "&Count=" + bookCount + "&CartID=" + cartID + "&BookID=" + BookID
+				window.location.href = Aim;
+			});
+		});
+	</script>
 </head>
 <body>
 	
@@ -39,10 +55,12 @@
 			{{ range .CartItems }}
 			<tr>
 				<td>{{ .Book.Title }}</td>
-				<td>{{ .Count }}</td>
+				<td>
+					<input class="UpdateItem" id="{{ .CartItemID }}" data-cartid="{{ .CartID }}" data-bookid="{{ .Book.ID }}" type="number" value="{{ .Count }}" style="width: 50px; text-align: center">
+				</td>
 				<td>{{ .Book.Price }}</td>
 				<td>{{ .Amount }}</td>
-				<td><a href="#">删除</a></td>
+				<td><a href="/DeleteCartItem?CartID={{ .CartID }}&CartItemID={{ .CartItemID }}">删除</a></td>
 			</tr>
 			{{ end }}
 		</table>
@@ -51,11 +69,11 @@
 			<span class="cart_span">购物车中共有<span class="b_count">{{ .TotalCount }}</span>件商品</span>
 			<span class="cart_span">总金额<span class="b_price">{{ .TotalAmount }}</span>元</span>
 			{{ if .CartItems }}
-			<span class="cart_span"><a href="#">清空购物车</a></span>
+			<span class="cart_span"><a href="/DeleteCart?CartID={{ .CartID }}" id="EmptyCart">清空购物车</a></span>
 			<span class="cart_span"><a href="/pages/cart/checkout.html">去结账</a></span>
 			{{ else }}
-			<span class="cart_span">购物车中没有商品</span>
-			<span class="cart_span"><a href="/Home" style="color:#22ffff">去选购</a></span>
+			<span class="cart_span" style="text-align:center">购物车中没有商品</span>
+			<span class="cart_span" style="text-align:center"><a href="/Home" style="color:#22ffff">去选购</a></span>
 			{{ end }}
 		</div>
 	</div>
