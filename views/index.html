@@ -12,7 +12,7 @@
 				let url = "/AddBookToCart";
 				let param = {"bookId": bookId};
 				$.post(url, param, function(res){
-
+					$("#BookMsg").text(res);
 				});
 			});
 		});
@@ -46,9 +46,8 @@
 				</form>
 			</div>
 			<div style="text-align: center">
-				<span>您的购物车中有3件商品</span>
 				<div>
-					您刚刚将<span style="color: red">巴别塔</span>加入到了购物车中
+					<span style="color: #228068" id="BookMsg"></span>
 				</div>
 			</div>
 			{{ range .Books }}
