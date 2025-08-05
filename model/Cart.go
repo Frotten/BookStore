@@ -6,6 +6,7 @@ type Cart struct {
 	TotalCount  int64       //总数量
 	TotalAmount float64     //总金额
 	UserID      int
+	UserName    string
 }
 
 func (c *Cart) GetTotalCount() int64 {

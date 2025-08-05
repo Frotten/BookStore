@@ -4,6 +4,7 @@ import (
 	"BookCity2/dao"
 	"BookCity2/model"
 	"BookCity2/utils"
+	"html/template"
 	"net/http"
 	"strconv"
 )
@@ -60,5 +61,26 @@ func AddBookToCart(w http.ResponseWriter, r *http.Request) {
 	} else {
 		_, _ = w.Write([]byte("请先登录"))
 	}
+}
 
+func GetCart(w http.ResponseWriter, r *http.Request) {
+	flag, session := dao.IsLogin(r)
+	if flag {
+		userID := session.UserID
+		cart, _ := dao.GetCartByUserID(userID)
+		if cart != nil {
+			cart.UserName = session.Username
+			t := template.Must(template.ParseFiles("views/pages/cart/cart.html"))
+			_ = t.Execute(w, cart)
+		} else {
+			TempCart := &model.Cart{
+				UserID:   userID,
+				UserName: session.Username,
+			}
+			t := template.Must(template.ParseFiles("views/pages/cart/cart.html"))
+			_ = t.Execute(w, TempCart)
+		}
+	} else {
+		http.Redirect(w, r, "/pages/user/login.html", http.StatusFound)
+	}
 }
