@@ -23,6 +23,8 @@ func main() {
 	http.HandleFunc("/DeleteCart", controller.DeleteCart)
 	http.HandleFunc("/DeleteCartItem", controller.DeleteCartItem)
 	http.HandleFunc("/UpdateCartItem", controller.UpdateCartItem)
+	http.HandleFunc("/CheckOut", controller.CheckOut)
+	http.HandleFunc("/GetOrders", controller.GetOrders)
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("views/static"))))
 	http.Handle("/pages/", http.StripPrefix("/pages/", http.FileServer(http.Dir("views/pages"))))
 	_ = http.ListenAndServe(":9090", nil)

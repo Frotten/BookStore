@@ -15,8 +15,8 @@
 				let bookCount = $(this).val();
 				let cartID = $(this).data("cartid");
 				let BookID = $(this).data("bookid");
-				let Aim = "/UpdateCartItem?CartItemID=" + cartItemID + "&Count=" + bookCount + "&CartID=" + cartID + "&BookID=" + BookID
-				window.location.href = Aim;
+				let Stock = $(this).data("stock");
+				window.location.href = "/UpdateCartItem?CartItemID=" + cartItemID + "&Count=" + bookCount + "&CartID=" + cartID + "&BookID=" + BookID + "&Stock=" + Stock;
 			});
 		});
 	</script>
@@ -56,7 +56,7 @@
 			<tr>
 				<td>{{ .Book.Title }}</td>
 				<td>
-					<input class="UpdateItem" id="{{ .CartItemID }}" data-cartid="{{ .CartID }}" data-bookid="{{ .Book.ID }}" type="number" value="{{ .Count }}" style="width: 50px; text-align: center">
+					<input class="UpdateItem" id="{{ .CartItemID }}" data-cartid="{{ .CartID }}" data-bookid="{{ .Book.ID }}" data-stock="{{ .Book.Stock }}" type="number" value="{{ .Count }}" style="width: 50px; text-align: center">
 				</td>
 				<td>{{ .Book.Price }}</td>
 				<td>{{ .Amount }}</td>
@@ -70,7 +70,7 @@
 			<span class="cart_span">总金额<span class="b_price">{{ .TotalAmount }}</span>元</span>
 			{{ if .CartItems }}
 			<span class="cart_span"><a href="/DeleteCart?CartID={{ .CartID }}" id="EmptyCart">清空购物车</a></span>
-			<span class="cart_span"><a href="/pages/cart/checkout.html">去结账</a></span>
+			<span class="cart_span"><a href="/CheckOut">去结账</a></span>
 			{{ else }}
 			<span class="cart_span" style="text-align:center">购物车中没有商品</span>
 			<span class="cart_span" style="text-align:center"><a href="/Home" style="color:#22ffff">去选购</a></span>

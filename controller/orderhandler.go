@@ -1,0 +1,51 @@
+package controller
+
+import (
+	"BookCity2/dao"
+	"BookCity2/model"
+	"BookCity2/utils"
+	"html/template"
+	"net/http"
+	"time"
+)
+
+func CheckOut(w http.ResponseWriter, r *http.Request) {
+	_, session := dao.IsLogin(r)
+	userID := session.UserID
+	cart, _ := dao.GetCartByUserID(userID)
+	IDOfOrder := utils.CreateUUID()
+	order := &model.Order{
+		OrderID:     IDOfOrder,
+		Created:     time.Now().Format("2006-01-02 15:04:05"),
+		TotalCount:  cart.TotalCount,
+		TotalAmount: cart.TotalAmount,
+		Status:      0,
+		UserID:      int64(userID),
+	}
+	_ = dao.AddOrder(order)
+	cartItems := cart.CartItems
+	for _, V := range cartItems {
+		orderItem := &model.OrderItem{
+			Count:   V.Count,
+			Amount:  V.Amount,
+			Price:   V.Book.Price,
+			Title:   V.Book.Title,
+			Author:  V.Book.Author,
+			ImgPath: V.Book.ImgPath,
+			OrderID: IDOfOrder,
+		}
+		dao.AddOrderItem(orderItem)
+		Book := V.Book
+		Book.Sales += int(V.Count)
+		Book.Stock -= int(V.Count)
+		_ = dao.UpdateBook(Book)
+	}
+	_ = dao.DeleteCartByCartID(cart.CartID)
+	session.OrderID = IDOfOrder
+	t := template.Must(template.ParseFiles("views/pages/cart/checkout.html"))
+	_ = t.Execute(w, session)
+}
+
+func GetOrders(w http.ResponseWriter, r *http.Request) {
+
+}

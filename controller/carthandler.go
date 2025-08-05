@@ -109,9 +109,13 @@ func UpdateCartItem(w http.ResponseWriter, r *http.Request) {
 	BookCountStr := r.FormValue("Count")
 	BookCount, _ := strconv.Atoi(BookCountStr)
 	BookIDStr := r.FormValue("BookID")
+	Stock, _ := strconv.Atoi(r.FormValue("Stock"))
 	if BookCount <= 0 {
 		_ = dao.DeleteCartItemByCartIDAndCartItemID(CartID, CartItemID)
 	} else {
+		if BookCount > Stock {
+			BookCount = Stock
+		}
 		_ = dao.UpdateCartItem(BookCount, BookIDStr, CartID)
 	}
 	cart, _ := dao.GetCartByCartID(CartID)
