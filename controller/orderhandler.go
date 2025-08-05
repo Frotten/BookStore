@@ -47,5 +47,14 @@ func CheckOut(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetOrders(w http.ResponseWriter, r *http.Request) {
+	orders, _ := dao.GetOrders()
+	t := template.Must(template.ParseFiles("views/pages/order/order_manager.html"))
+	_ = t.Execute(w, orders)
+}
 
+func GetOrderInfo(w http.ResponseWriter, r *http.Request) {
+	orderID := r.FormValue("orderId")
+	orderItems, _ := dao.GetOrderItemByOrderID(orderID)
+	t := template.Must(template.ParseFiles("views/pages/order/order_info.html"))
+	_ = t.Execute(w, orderItems)
 }
