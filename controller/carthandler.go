@@ -18,7 +18,15 @@ func AddBookToCart(w http.ResponseWriter, r *http.Request) {
 	if cart != nil {
 		cartItem, _ := dao.GetCartItemByBookIDAndCartID(bookId, cart.CartID)
 		if cartItem != nil {
-
+			cartItem.Count += 1
+			cartItem.Amount = cartItem.GetAmount() //问题所在
+			for i, item := range cart.CartItems {
+				if item.Book.ID == cartItem.Book.ID {
+					cart.CartItems[i] = cartItem
+					break
+				}
+			}
+			_ = dao.UpdateCartItem(int(cartItem.Count), bookId, cart.CartID)
 		} else {
 			cartItem := &model.CartItem{
 				Book:   book,
@@ -28,7 +36,7 @@ func AddBookToCart(w http.ResponseWriter, r *http.Request) {
 			cart.CartItems = append(cart.CartItems, cartItem)
 			_ = dao.AddCartItem(cartItem)
 		}
-		_ = dao.UpdateCart(cart) //问题所在
+		_ = dao.UpdateCart(cart)
 	} else {
 		cartID := utils.CreateUUID()
 		cart = &model.Cart{
