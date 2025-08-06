@@ -31,7 +31,6 @@ func GetCartItemByCartID(cartID string) ([]*model.CartItem, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
 	var cartItems []*model.CartItem
 	for rows.Next() {
 		var bookID int

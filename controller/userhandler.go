@@ -63,9 +63,9 @@ func CheckUsername(w http.ResponseWriter, r *http.Request) {
 	username := r.PostFormValue("username")
 	checked, _ := dao.CheckUsername(username)
 	if checked {
-		w.Write([]byte("<font style='color:green'>用户名可用</font>"))
+		_, _ = w.Write([]byte("<font style='color:green'>用户名可用</font>"))
 	} else {
-		w.Write([]byte("用户名已存在"))
+		_, _ = w.Write([]byte("用户名已存在"))
 	}
 }
 

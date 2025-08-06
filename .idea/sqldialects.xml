@@ -2,6 +2,7 @@
 <project version="4">
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/dao/cartdao.go" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/dao/cartitemdao.go" dialect="MySQL" />
     <file url="file://$PROJECT_DIR$/dao/userdao.go" dialect="GenericSQL" />
   </component>
 </project>

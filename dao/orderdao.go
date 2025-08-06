@@ -35,7 +35,7 @@ func MyOrders(userID int) ([]*model.Order, error) {
 	var orders []*model.Order
 	for rows.Next() {
 		order := &model.Order{}
-		rows.Scan(&order.OrderID, &order.Created, &order.TotalCount, &order.TotalAmount, &order.Status, &order.UserID)
+		_ = rows.Scan(&order.OrderID, &order.Created, &order.TotalCount, &order.TotalAmount, &order.Status, &order.UserID)
 		orders = append(orders, order)
 	}
 	return orders, nil

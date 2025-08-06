@@ -116,14 +116,13 @@ func GetPageBookByPrice(pageNo, minPrice, maxPrice string) (*model.Page, error) 
 		return &model.Page{
 			Books:       []*model.Book{},
 			PageNo:      1,
-			PageSize:    4,
+			PageSize:    pageSize,
 			TotalPageNo: 0,
 			TotalRecord: 0,
 			MinPrice:    minPrice,
 			MaxPrice:    maxPrice,
 		}, nil
 	}
-	var pageSize int64 = 4
 	var totalPage int64
 	if totalRecord%pageSize == 0 {
 		totalPage = totalRecord / pageSize
