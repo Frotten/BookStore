@@ -6,6 +6,8 @@ import (
 	"strconv"
 )
 
+const pageSize int64 = 4
+
 func GetBooks() ([]*model.Book, error) {
 	Query := "SELECT id, title, author, price, sales, stock ,img FROM book"
 	rows, err := utils.Db.Query(Query)
@@ -66,7 +68,6 @@ func GetPageBooks(pageNo string) (*model.Page, error) {
 	Query := "SELECT COUNT(*) FROM book"
 	var totalRecord int64
 	_ = utils.Db.QueryRow(Query).Scan(&totalRecord)
-	var pageSize int64 = 4
 	var totalPage int64
 	if totalRecord%pageSize == 0 {
 		totalPage = totalRecord / pageSize
