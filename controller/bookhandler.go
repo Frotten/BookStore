@@ -42,12 +42,24 @@ func UpdateBook(w http.ResponseWriter, r *http.Request) {
 	title := r.FormValue("title")
 	author := r.FormValue("author")
 	priceStr := r.FormValue("price")
-	price, _ := strconv.ParseFloat(priceStr, 64)
+	price, err := strconv.ParseFloat(priceStr, 64)
+	if price <= 0 || err != nil {
+		price = 0
+	}
 	salesStr := r.FormValue("sales")
 	sales, _ := strconv.Atoi(salesStr)
 	stockStr := r.FormValue("stock")
 	stock, _ := strconv.Atoi(stockStr)
+	if sales <= 0 {
+		sales = 0
+	}
+	if stock <= 0 {
+		stock = 0
+	}
 	imgPath := r.FormValue("imgPath")
+	if imgPath == "" {
+		imgPath = "static/img/default.jpg"
+	}
 	book := &model.Book{
 		ID:      id,
 		Title:   title,

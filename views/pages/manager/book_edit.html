@@ -47,14 +47,14 @@
                    <td><input name="title" type="text" value="{{.Title}}" required/></td>
                    <td><input name="price" type="text" value="{{.Price}}" required/></td>
                    <td><input name="author" type="text" value="{{.Author}}" required/></td>
-                   <td><input name="sales" type="text" value="{{.Sales}}" required/></td>
-                   <td><input name="stock" type="text" value="{{.Stock}}" required/></td>
+                   <td><input name="sales" type="number" value="{{.Sales}}" required/></td>
+                   <td><input name="stock" type="number" value="{{.Stock}}" required/></td>
                 {{else}}
                     <td><input name="title" type="text" required/></td>
                     <td><input name="price" type="text" required/></td>
                     <td><input name="author" type="text" required/></td>
-                    <td><input name="sales" type="text" required/></td>
-                    <td><input name="stock" type="text" required/></td>
+                    <td><input name="sales" type="number" required/></td>
+                    <td><input name="stock" type="number" required/></td>
                 {{end}}
                 <td><input type="submit" value="提交"/></td>
             </tr>
