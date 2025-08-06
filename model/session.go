@@ -5,5 +5,6 @@ type Session struct {
 	Username  string
 	UserID    int
 	Cart      *Cart
-	OrderID   string
+	Order     *Order
+	Orders    []*Order
 }

@@ -16,7 +16,7 @@
 <!--			<img class="logo_img" alt="" src="/static/img/logo.gif" >-->
 			<span class="wel_word">我的订单</span>
 			<div>
-				<span>欢迎<span class="um_span">{{.UserName}}</span>光临书苑</span>
+				<span>欢迎<span class="um_span">{{.Username}}</span>光临书苑</span>
 				<a href="/MyOrders">我的订单</a>
 				<a href="/logout">注销</a>&nbsp;&nbsp;
 				<a href="/Home">返回</a>
@@ -35,18 +35,18 @@
 		{{range .Orders}}
 			<tr>
 				<td>{{.OrderID}}</td>
-				<td>{{.CreateTime}}</td>
+				<td>{{.Created}}</td>
 				<td>{{.TotalCount}}</td>
 				<td>{{.TotalAmount}}</td>
 				<td><a href="/getOrderInfo?orderId={{.OrderID}}">查看详情</a></td>
 				<td class="state">
-					{{if .SendComplate}}
+					{{if .SendComplete}}
 						<a href="/takeOrder?orderId={{.OrderID}}">确认收货</a>
 					{{end}}
 					{{if .NoSend}}
 						等待发货
 					{{end}}	
-					{{if .Complate}}
+					{{if .Complete}}
 						交易完成
 					{{end}}			
 				</td>
