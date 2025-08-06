@@ -14,38 +14,6 @@ func GetBooks(w http.ResponseWriter, r *http.Request) {
 	_ = t.Execute(w, books)
 }
 
-//func AddBooks(w http.ResponseWriter, r *http.Request) {
-//	title := r.FormValue("title")
-//	author := r.FormValue("author")
-//	price := r.FormValue("price")
-//	sales := r.FormValue("sales")
-//	stock := r.FormValue("stock")
-//	imgPath := r.FormValue("imgPath")
-//	Price, _ := strconv.ParseFloat(price, 64)
-//	Sales, _ := strconv.ParseInt(sales, 10, 0)
-//	Stock, _ := strconv.ParseInt(stock, 10, 0)
-//	book := &model.Book{
-//		Title:   title,
-//		Author:  author,
-//		Price:   Price,
-//		Sales:   int(Sales),
-//		Stock:   int(Stock),
-//		ImgPath: imgPath,
-//	}
-//	_ = dao.AddBook(book)
-//	GetBooks(w, r)
-//}
-
-//func HomePage(w http.ResponseWriter, r *http.Request) {
-//	pageNo := r.FormValue("pageNo")
-//	if pageNo == "" {
-//		pageNo = "1"
-//	}
-//	page, _ := dao.GetPageBooks(pageNo)
-//	t := template.Must(template.ParseFiles("views/index.html"))
-//	_ = t.Execute(w, page)
-//}
-
 func DeleteBook(w http.ResponseWriter, r *http.Request) {
 	idStr := r.URL.Query().Get("ID")
 	id, _ := strconv.Atoi(idStr)
@@ -91,6 +59,13 @@ func UpdateBook(w http.ResponseWriter, r *http.Request) {
 	}
 	if book.ID > 0 {
 		_ = dao.UpdateBook(book)
+		CartItems, _ := dao.GetCartItemByBookID(book.ID)
+		BookIDStr := strconv.Itoa(book.ID)
+		for _, V := range CartItems {
+			_ = dao.UpdateCartItem(int(V.Count), BookIDStr, V.CartID)
+			Cart, _ := dao.GetCartByCartID(V.CartID)
+			_ = dao.UpdateCart(Cart)
+		}
 	} else {
 		_ = dao.AddBook(book)
 	}

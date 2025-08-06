@@ -6,8 +6,6 @@ import (
 )
 
 func main() {
-	//http.HandleFunc("/AddBooks", controller.AddBooks)
-	//http.HandleFunc("/GetBooks", controller.GetBooks)
 	http.HandleFunc("/Home", controller.GetPageBookByPrice)
 	http.HandleFunc("/login", controller.Login)
 	http.HandleFunc("/logout", controller.Logout)

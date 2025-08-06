@@ -25,6 +25,27 @@ func GetCartItemByBookIDAndCartID(bookID, cartID string) (*model.CartItem, error
 	return cartItem, nil
 }
 
+func GetCartItemByBookID(BookID int) ([]*model.CartItem, error) {
+	Query := "SELECT id, count, amount, cart_id FROM cart_items WHERE book_id = ?"
+	rows, err := utils.Db.Query(Query, BookID)
+	if err != nil {
+		return nil, err
+	}
+	var cartItems []*model.CartItem
+	for rows.Next() {
+		var bookID int
+		cartItem := &model.CartItem{}
+		err := rows.Scan(&cartItem.CartItemID, &cartItem.Count, &cartItem.Amount, &cartItem.CartID)
+		if err != nil {
+			return nil, err
+		}
+		Book, _ := GetBookById(bookID)
+		cartItem.Book = Book
+		cartItems = append(cartItems, cartItem)
+	}
+	return cartItems, nil
+}
+
 func GetCartItemByCartID(cartID string) ([]*model.CartItem, error) {
 	Query := "SELECT id, count, amount, book_id, cart_id FROM cart_items WHERE cart_id = ?"
 	rows, err := utils.Db.Query(Query, cartID)
